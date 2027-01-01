@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" class="product-card-art" viewBox="0 0 360 220" role="img" aria-label="Company Profile"><defs>
+      <linearGradient id="rp-bg-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-1)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-1)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><rect x="104" y="38" width="158" height="158" rx="10" fill="#0a0e1c" opacity=".55" transform="rotate(8 104 38)"/>
+    <rect x="96" y="30" width="158" height="158" rx="10" fill="#f4f6ff"/>
+    <rect x="96" y="30" width="34" height="158" rx="10" fill="#667eea"/>
+    <rect x="130" y="30" width="124" height="158" rx="8" fill="#e0e7ff"/>
+    <text x="151" y="70" fill="#252d52" font-family="Arial,sans-serif" font-size="17" font-weight="700">COMPANY</text>
+    <text x="151" y="94" fill="#252d52" font-family="Arial,sans-serif" font-size="17" font-weight="700">PROFILE</text>
+    <path d="M153 112H235M153 126H225M153 140H238M153 154H211" stroke="#7c86a5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M211 30V64L223 56L235 64V30" fill="#f05a3c"/></svg>

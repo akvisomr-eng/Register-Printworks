@@ -396,3 +396,21 @@ body.coverflow-page.rp-motion-ready .rp-reveal.is-visible {
   body.coverflow-page .coverflow-info h2,
   body.coverflow-page .coverflow-info p { animation: none; }
 }
+
+/* Product-card contextual imagery */
+body.coverflow-page .product-card-image {
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--rp-line);
+  border-radius: 14px;
+  background: #151a2d;
+}
+body.coverflow-page .product-card-art {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  body.coverflow-page .product-card-art { height: 170px; }
+}

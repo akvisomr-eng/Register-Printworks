@@ -37,6 +37,7 @@ Lisensi resmi halaman template menyatakan template dapat diunduh, diedit, dan di
 - Carousel memiliki role/aria-roledescription dan label slide untuk screen reader.
 - CTA slide mengisi jenis cetak pada formulir sebelum pengunjung melanjutkan ke WhatsApp/Supabase.
 - Theme gelap diterapkan pada section, kartu, FAQ, dan formulir tanpa mengubah konten bisnis.
+- Kartu **Lini produk** kini memakai empat gambar/ilustrasi kontekstual: kemasan, company profile, nota/formulir, dan kalender. Gambar disimpan sebagai SVG source dan di-embed sebagai data URI agar tetap tampil di preview offline.
 - Menu hamburger mobile dan fokus keyboard yang terlihat.
 
 ## 3. File implementasi
@@ -58,6 +59,7 @@ Pengujian dengan Playwright/Chromium:
 - Menu mobile terbuka dengan benar.
 - Halaman SEO `cetak-kemasan-sidoarjo.html` tetap dapat dibuka tanpa overflow.
 - Enam SVG inline lolos pemeriksaan XML; tautan lokal dan ID HTML diperiksa.
+- Empat gambar produk pada Lini produk terverifikasi termuat dengan natural size 360×220 px pada desktop dan mobile.
 
 ## 5. Catatan publikasi
 

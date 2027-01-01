@@ -561,6 +561,24 @@ body.coverflow-page.rp-motion-ready .rp-reveal.is-visible {
   body.coverflow-page .coverflow-info p { animation: none; }
 }
 
+/* Product-card contextual imagery */
+body.coverflow-page .product-card-image {
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--rp-line);
+  border-radius: 14px;
+  background: #151a2d;
+}
+body.coverflow-page .product-card-art {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  body.coverflow-page .product-card-art { height: 170px; }
+}
+
 /* RP_COVERFLOW_CSS_END */
 </style>
   <script type="application/ld+json">
@@ -765,25 +783,25 @@ body.coverflow-page.rp-motion-ready .rp-reveal.is-visible {
         </div>
         <div class="grid four">
           <article class="card">
-            <div class="card-icon" aria-hidden="true">▣</div>
+            <div class="product-card-image"><img class="product-card-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjIwIiBjbGFzcz0icHJvZHVjdC1jYXJkLWFydCIgdmlld0JveD0iMCAwIDM2MCAyMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iS2VtYXNhbiAmYW1wOyBMYWJlbCI+PGRlZnM+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnAtYmctMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI1MmQ1MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTYyYiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icnAtZ2xvdy0wIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiN2NmZiIgc3RvcC1vcGFjaXR5PSIuNjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjdjZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8L2RlZnM+PHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMjAiIGZpbGw9InVybCgjcnAtYmctMCkiLz4KICAgIDxjaXJjbGUgY3g9IjMxMCIgY3k9IjM1IiByPSIxMDUiIGZpbGw9InVybCgjcnAtZ2xvdy0wKSIvPgogICAgPHBhdGggZD0iTTAgMTg0TDM2MCA5MiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGQ9Ik0wIDIwMkwzNjAgMTEwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjxwb2x5Z29uIHBvaW50cz0iODMsNzcgMjEzLDQyIDI4Miw4MCAxNTEsMTE5IiBmaWxsPSIjYzdkMmZlIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjgzLDc3IDE1MSwxMTkgMTUxLDE5MCA4MywxNDgiIGZpbGw9IiM3YzZjZTgiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTUxLDExOSAyODIsODAgMjgyLDE1MSAxNTEsMTkwIiBmaWxsPSIjYTViNGZjIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjExNyw2MiAxNDUsNTQgMjE0LDkyIDE4NiwxMDEiIGZpbGw9IiNmMDVhM2MiIG9wYWNpdHk9Ii45NSIvPgogICAgPHJlY3QgeD0iMTc0IiB5PSIxMjYiIHdpZHRoPSI3MiIgaGVpZ2h0PSIzNSIgcng9IjUiIGZpbGw9IiMxMTE3MjkiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAxNzQgMTI2KSIvPgogICAgPHRleHQgeD0iMTkwIiB5PSIxNDgiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgMTkwIDE0OCkiPlJQIC8gQk9YPC90ZXh0PgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MCIgcj0iMCIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Ilustrasi kemasan box, dus, sleeve, dan label Register Printworks"></div>
             <h3>Kemasan &amp; Label</h3>
             <p>Box, dus, sleeve, stiker, label, dan kartu nama untuk UMKM, F&amp;B, dan pabrik.</p>
             <a class="card-link" href="#kontak" data-product="Kemasan &amp; Label">Minta penawaran →</a>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">▤</div>
+            <div class="product-card-image"><img class="product-card-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjIwIiBjbGFzcz0icHJvZHVjdC1jYXJkLWFydCIgdmlld0JveD0iMCAwIDM2MCAyMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQ29tcGFueSBQcm9maWxlIj48ZGVmcz4KICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJycC1iZy0xIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjUyZDUyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExNjJiIi8+PC9saW5lYXJHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJycC1nbG93LTEiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGI3Y2ZmIiBzdG9wLW9wYWNpdHk9Ii42NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiN2NmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDwvZGVmcz48cmVjdCB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIyMCIgZmlsbD0idXJsKCNycC1iZy0xKSIvPgogICAgPGNpcmNsZSBjeD0iMzEwIiBjeT0iMzUiIHI9IjEwNSIgZmlsbD0idXJsKCNycC1nbG93LTEpIi8+CiAgICA8cGF0aCBkPSJNMCAxODRMMzYwIDkyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHBhdGggZD0iTTAgMjAyTDM2MCAxMTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4wNSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHJlY3QgeD0iMTA0IiB5PSIzOCIgd2lkdGg9IjE1OCIgaGVpZ2h0PSIxNTgiIHJ4PSIxMCIgZmlsbD0iIzBhMGUxYyIgb3BhY2l0eT0iLjU1IiB0cmFuc2Zvcm09InJvdGF0ZSg4IDEwNCAzOCkiLz4KICAgIDxyZWN0IHg9Ijk2IiB5PSIzMCIgd2lkdGg9IjE1OCIgaGVpZ2h0PSIxNTgiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjZmZiIvPgogICAgPHJlY3QgeD0iOTYiIHk9IjMwIiB3aWR0aD0iMzQiIGhlaWdodD0iMTU4IiByeD0iMTAiIGZpbGw9IiM2NjdlZWEiLz4KICAgIDxyZWN0IHg9IjEzMCIgeT0iMzAiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTU4IiByeD0iOCIgZmlsbD0iI2UwZTdmZiIvPgogICAgPHRleHQgeD0iMTUxIiB5PSI3MCIgZmlsbD0iIzI1MmQ1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiPkNPTVBBTlk8L3RleHQ+CiAgICA8dGV4dCB4PSIxNTEiIHk9Ijk0IiBmaWxsPSIjMjUyZDUyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCI+UFJPRklMRTwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0xNTMgMTEySDIzNU0xNTMgMTI2SDIyNU0xNTMgMTQwSDIzOE0xNTMgMTU0SDIxMSIgc3Ryb2tlPSIjN2M4NmE1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTIxMSAzMFY2NEwyMjMgNTZMMjM1IDY0VjMwIiBmaWxsPSIjZjA1YTNjIi8+PC9zdmc+" alt="Ilustrasi buku company profile, brosur, dan katalog"></div>
             <h3>Company Profile</h3>
             <p>Buku company profile, brosur, dan katalog untuk kantor, instansi, dan event.</p>
             <a class="card-link" href="#kontak" data-product="Company Profile">Minta penawaran →</a>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">▦</div>
+            <div class="product-card-image"><img class="product-card-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjIwIiBjbGFzcz0icHJvZHVjdC1jYXJkLWFydCIgdmlld0JveD0iMCAwIDM2MCAyMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTm90YSAmYW1wOyBGb3JtdWxpciI+PGRlZnM+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnAtYmctMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI1MmQ1MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTYyYiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icnAtZ2xvdy0yIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiN2NmZiIgc3RvcC1vcGFjaXR5PSIuNjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjdjZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8L2RlZnM+PHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMjAiIGZpbGw9InVybCgjcnAtYmctMikiLz4KICAgIDxjaXJjbGUgY3g9IjMxMCIgY3k9IjM1IiByPSIxMDUiIGZpbGw9InVybCgjcnAtZ2xvdy0yKSIvPgogICAgPHBhdGggZD0iTTAgMTg0TDM2MCA5MiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGQ9Ik0wIDIwMkwzNjAgMTEwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjxyZWN0IHg9IjkxIiB5PSI0MCIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIxNDUiIHJ4PSI5IiBmaWxsPSIjMGEwZTFjIiBvcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDkxIDQwKSIvPgogICAgPHJlY3QgeD0iMTAyIiB5PSIzMCIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIxNDUiIHJ4PSI5IiBmaWxsPSIjZjRmNmZmIiB0cmFuc2Zvcm09InJvdGF0ZSg3IDEwMiAzMCkiLz4KICAgIDxyZWN0IHg9IjkxIiB5PSIzMCIgd2lkdGg9IjE3NyIgaGVpZ2h0PSIxNDUiIHJ4PSI5IiBmaWxsPSIjZTBlN2ZmIi8+CiAgICA8dGV4dCB4PSIxMTEiIHk9IjcwIiBmaWxsPSIjMzUyOWE4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCI+Tk9UQTwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0xMTMgODhIMjQ0TTExMyAxMDVIMjI0TTExMyAxMjJIMjQ0TTExMyAxMzlIMjA1IiBzdHJva2U9IiM3Yzg2YTUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cmVjdCB4PSIyMTMiIHk9IjEyNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0iI2YwNWEzYyIvPjwvc3ZnPg==" alt="Ilustrasi nota, invoice, kwitansi, dan formulir cetak"></div>
             <h3>Nota &amp; Formulir</h3>
             <p>Nota, invoice, kwitansi, dan formulir operasional dengan kontrak cetak berkala.</p>
             <a class="card-link" href="#kontak" data-product="Nota &amp; Formulir">Minta penawaran →</a>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">◷</div>
+            <div class="product-card-image"><img class="product-card-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjIwIiBjbGFzcz0icHJvZHVjdC1jYXJkLWFydCIgdmlld0JveD0iMCAwIDM2MCAyMjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iS2FsZW5kZXIgJmFtcDsgUHJvbW9zaSI+PGRlZnM+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnAtYmctMyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI1MmQ1MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTYyYiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icnAtZ2xvdy0zIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiN2NmZiIgc3RvcC1vcGFjaXR5PSIuNjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjdjZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8L2RlZnM+PHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMjAiIGZpbGw9InVybCgjcnAtYmctMykiLz4KICAgIDxjaXJjbGUgY3g9IjMxMCIgY3k9IjM1IiByPSIxMDUiIGZpbGw9InVybCgjcnAtZ2xvdy0zKSIvPgogICAgPHBhdGggZD0iTTAgMTg0TDM2MCA5MiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGQ9Ik0wIDIwMkwzNjAgMTEwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjxyZWN0IHg9IjkxIiB5PSI0MCIgd2lkdGg9IjE3OCIgaGVpZ2h0PSIxNTQiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjZmZiIvPgogICAgPHBhdGggZD0iTTkxIDUyYTEyIDEyIDAgMCAxIDEyLTEyaDE1NGExMiAxMiAwIDAgMSAxMiAxMnYzOEg5MXoiIGZpbGw9IiM2NjdlZWEiLz4KICAgIDxwYXRoIGQ9Ik0xMjUgMjV2MzBNMjM1IDI1djMwIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8dGV4dCB4PSIxMTEiIHk9IjcwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCI+S0FMRU5ERVI8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTEiIHk9IjEzNSIgZmlsbD0iIzI1MmQ1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNTAiIGZvbnQtd2VpZ2h0PSI3MDAiPjI3PC90ZXh0PgogICAgPHRleHQgeD0iMTg0IiB5PSIxMzIiIGZpbGw9IiM3NjRiYTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIj4yMDI3PC90ZXh0PgogICAgPHBhdGggZD0iTTExMyAxNTFIMjQ1TTExMyAxNjdIMjIwIiBzdHJva2U9IiNhNWI0ZmMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" alt="Ilustrasi kalender meja, dinding, dan materi promosi"></div>
             <h3>Kalender &amp; Promosi</h3>
             <p>Kalender meja/dinding, brosur, undangan, dan kebutuhan event korporat.</p>
             <a class="card-link" href="#kontak" data-product="Kalender &amp; Promosi">Minta penawaran →</a>

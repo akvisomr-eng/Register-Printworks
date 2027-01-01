@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" class="product-card-art" viewBox="0 0 360 220" role="img" aria-label="Kalender &amp; Promosi"><defs>
+      <linearGradient id="rp-bg-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-3)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-3)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><rect x="91" y="40" width="178" height="154" rx="12" fill="#f4f6ff"/>
+    <path d="M91 52a12 12 0 0 1 12-12h154a12 12 0 0 1 12 12v38H91z" fill="#667eea"/>
+    <path d="M125 25v30M235 25v30" stroke="#c7d2fe" stroke-width="8" stroke-linecap="round"/>
+    <text x="111" y="70" fill="#ffffff" font-family="Arial,sans-serif" font-size="16" font-weight="700">KALENDER</text>
+    <text x="111" y="135" fill="#252d52" font-family="Arial,sans-serif" font-size="50" font-weight="700">27</text>
+    <text x="184" y="132" fill="#764ba2" font-family="Arial,sans-serif" font-size="18" font-weight="700">2027</text>
+    <path d="M113 151H245M113 167H220" stroke="#a5b4fc" stroke-width="5" stroke-linecap="round"/></svg>
