@@ -366,3 +366,33 @@ body.coverflow-page .footer-links a:hover { color: white; }
   body.coverflow-page .card { transition: none; }
   body.coverflow-page .coverflow-card { -webkit-box-reflect: none; }
 }
+
+/* Interaction refinements */
+body.coverflow-page .nav a.active { color: #c7d2fe; }
+body.coverflow-page .coverflow-info h2,
+body.coverflow-page .coverflow-info p { animation: rpFade .45s ease both; }
+@keyframes rpFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.coverflow-page.rp-motion-ready .rp-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+body.coverflow-page.rp-motion-ready .rp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 850px) {
+  body.coverflow-page .nav a.active { background: rgba(102, 126, 234, .16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.coverflow-page.rp-motion-ready .rp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  body.coverflow-page .coverflow-info h2,
+  body.coverflow-page .coverflow-info p { animation: none; }
+}

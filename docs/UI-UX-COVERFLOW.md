@@ -32,7 +32,9 @@ Lisensi resmi halaman template menyatakan template dapat diunduh, diedit, dan di
 - Ilustrasi produk dibuat dengan inline SVG agar tetap terlihat dalam preview offline dan tidak bergantung pada gambar eksternal.
 - Judul dan deskripsi slide berubah dinamis saat navigasi.
 - Tombol previous/next, indikator dots, counter, play/pause, keyboard arrows/Home/End, dan swipe touch.
-- Autoplay berhenti saat tab tersembunyi dan tidak dijalankan untuk pengguna dengan `prefers-reduced-motion`.
+- Autoplay berhenti saat tab tersembunyi, ketika gallery di-hover/difokus, dan tidak dijalankan untuk pengguna dengan `prefers-reduced-motion`.
+- Navigasi section mengikuti posisi scroll serta section memiliki reveal halus dengan fallback tetap terlihat tanpa observer.
+- Carousel memiliki role/aria-roledescription dan label slide untuk screen reader.
 - CTA slide mengisi jenis cetak pada formulir sebelum pengunjung melanjutkan ke WhatsApp/Supabase.
 - Theme gelap diterapkan pada section, kartu, FAQ, dan formulir tanpa mengubah konten bisnis.
 - Menu hamburger mobile dan fokus keyboard yang terlihat.
@@ -50,8 +52,8 @@ Pengujian dengan Playwright/Chromium:
 
 - Desktop 1440 px dan mobile 390 px tanpa JavaScript page error.
 - Tidak ada horizontal overflow pada desktop maupun mobile.
-- Navigasi next, dots, keyboard, autoplay, dan pause berfungsi.
-- CTA slide mengisi product pada formulir dengan benar.
+- Navigasi next, dots, keyboard, autoplay, pause, hover-pause, dan resume berfungsi.
+- Reveal section dan reduced-motion diverifikasi; CTA slide mengisi product pada formulir dengan benar.
 - Fallback formulir WhatsApp tetap tersedia tanpa menulis lead saat pengujian.
 - Menu mobile terbuka dengan benar.
 - Halaman SEO `cetak-kemasan-sidoarjo.html` tetap dapat dibuka tanpa overflow.
