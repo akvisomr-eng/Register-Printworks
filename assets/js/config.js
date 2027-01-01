@@ -1,9 +1,9 @@
 /*
- * Konfigurasi publik untuk formulir website.
- * Isi hanya dengan publishable/anon key Supabase, BUKAN service_role/secret key.
- * Kosongkan nilai untuk menggunakan fallback WhatsApp + localStorage.
+ * Konfigurasi publik untuk formulir website Register Printworks.
+ * Publishable key aman digunakan di browser karena aksesnya dibatasi RLS.
+ * Jangan mengganti nilai ini dengan service_role/secret key.
  */
 window.REGISTER_PRINTWORKS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://umruxrgllnyzkyoorfdj.supabase.co",
+  supabaseAnonKey: "sb_publishable_QRZBoiLbydahJkWPQw_FEQ_oB7HXCwP"
 };

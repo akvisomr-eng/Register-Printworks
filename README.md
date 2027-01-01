@@ -30,7 +30,7 @@ Buka `http://localhost:3000`. Untuk preview platform, server harus bind ke `0.0.
 
 Formulir menyiapkan pesan WhatsApp ke **0822.5790.7350** dan menyimpan salinan brief di `localStorage` perangkat pengunjung sebagai fallback. Jika konfigurasi Supabase publik diisi, formulir juga mengirim lead ke tabel `leads` melalui REST API.
 
-Setelah migration dan RLS diterapkan, isi `assets/js/config.js` dengan **publishable/anon key**, bukan service-role key:
+Konfigurasi publik sudah diisi di `assets/js/config.js` dengan **publishable key**, bukan service-role key. Untuk environment lain, gunakan format berikut:
 
 ```js
 window.REGISTER_PRINTWORKS_CONFIG = {

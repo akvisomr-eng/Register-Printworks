@@ -11,7 +11,7 @@ supabase link --project-ref <project-ref>
 supabase db push
 ```
 
-Project target yang diminta pengguna adalah `umruxrgllnyzkyoorfdj`, tetapi akun konektor saat ini tidak memiliki akses ke project tersebut. Jangan menjalankan migration ke project lain.
+Project target `umruxrgllnyzkyoorfdj` telah diberi akses dan migration `20270101000000_register_printworks` berhasil diterapkan. Verifikasi menunjukkan 7 tabel dan 6 produk katalog aktif. Jangan menjalankan migration ini ke project lain.
 
 ## Yang dibuat
 
