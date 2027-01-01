@@ -161,6 +161,377 @@ details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
   .hero-card::after { right: 8px; bottom: 24px; }
 }
+/* RP_COVERFLOW_CSS_START */
+/* Register Printworks — own 3D coverflow UI inspired by TemplateMo 595.
+   Dark gallery pattern, original print artwork and original implementation. */
+body.coverflow-page {
+  --rp-bg: #070912;
+  --rp-panel: #0d1120;
+  --rp-panel-2: #111729;
+  --rp-text: #f4f6ff;
+  --rp-muted: #a7b0c8;
+  --rp-line: rgba(255, 255, 255, .11);
+  --rp-purple: #8b7cff;
+  --rp-purple-2: #667eea;
+  --rp-purple-3: #764ba2;
+  background: var(--rp-bg);
+  color: var(--rp-text);
+}
+body.coverflow-page .site-header {
+  background: rgba(5, 7, 15, .9);
+  border-bottom-color: var(--rp-line);
+  backdrop-filter: blur(18px);
+}
+body.coverflow-page .header-inner { position: relative; }
+body.coverflow-page .brand-mark {
+  background: linear-gradient(135deg, var(--rp-purple-2), var(--rp-purple-3));
+  box-shadow: 0 8px 24px rgba(102, 126, 234, .25);
+}
+body.coverflow-page .brand small { color: #8995b2; }
+body.coverflow-page .nav { color: #b4bdd3; }
+body.coverflow-page .nav a:hover { color: #c7d2fe; }
+body.coverflow-page .nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--rp-line);
+  border-radius: 12px;
+  color: white;
+  background: rgba(255, 255, 255, .06);
+  font: inherit;
+  font-size: 21px;
+  cursor: pointer;
+}
+body.coverflow-page .eyebrow { color: #b7c3ff; }
+body.coverflow-page .eyebrow::before { background: #f05a3c; }
+body.coverflow-page .button {
+  background: linear-gradient(135deg, var(--rp-purple-2), var(--rp-purple-3));
+  box-shadow: 0 10px 26px rgba(102, 126, 234, .18);
+}
+body.coverflow-page .button:hover { background: linear-gradient(135deg, #7589f2, #65408e); }
+body.coverflow-page .button.secondary {
+  color: var(--rp-text);
+  background: rgba(255, 255, 255, .06);
+  border-color: var(--rp-line);
+}
+body.coverflow-page .button.secondary:hover { background: rgba(255, 255, 255, .12); }
+body.coverflow-page .button.accent { background: #f05a3c; box-shadow: 0 10px 26px rgba(240, 90, 60, .2); }
+body.coverflow-page .button.accent:hover { background: #d94429; }
+
+/* Hero / gallery */
+body.coverflow-page .coverflow-hero {
+  position: relative;
+  padding: 62px 0 72px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(102, 126, 234, .16), transparent 48%),
+    radial-gradient(ellipse at 15% 70%, rgba(118, 75, 162, .12), transparent 42%),
+    #070912;
+}
+body.coverflow-page .coverflow-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+body.coverflow-page .coverflow-hero .container { position: relative; z-index: 1; }
+body.coverflow-page .coverflow-hero-copy { max-width: 790px; margin: 0 auto; text-align: center; }
+body.coverflow-page .coverflow-hero-copy h1 {
+  max-width: none;
+  margin-top: 14px;
+  font-size: clamp(36px, 5vw, 58px);
+  color: var(--rp-text);
+}
+body.coverflow-page .coverflow-hero-copy h1 span {
+  background: linear-gradient(135deg, #a5b4fc, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.coverflow-page .coverflow-hero-copy .lead { max-width: 650px; margin: 18px auto 0; color: var(--rp-muted); font-size: 16px; }
+body.coverflow-page .coverflow-info { max-width: 680px; margin: 34px auto 0; text-align: center; }
+body.coverflow-page .coverflow-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: #8995b2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+body.coverflow-page .coverflow-info h2 { margin: 0; color: var(--rp-text); font-size: clamp(25px, 3vw, 34px); }
+body.coverflow-page .coverflow-info p { margin-top: 8px; color: var(--rp-muted); font-size: 14px; }
+body.coverflow-page .coverflow-container {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  margin-top: 4px;
+  perspective: 1200px;
+  outline: none;
+  touch-action: pan-y;
+}
+body.coverflow-page .coverflow-container:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 5px; border-radius: 18px; }
+body.coverflow-page .coverflow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+body.coverflow-page .coverflow-item {
+  position: absolute;
+  width: 250px;
+  height: 300px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .62s cubic-bezier(.2, .75, .25, 1), opacity .45s ease;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+body.coverflow-page .coverflow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 18px;
+  background: #151a2d;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, .55);
+  -webkit-box-reflect: below 8px linear-gradient(transparent 62%, rgba(0, 0, 0, .25));
+}
+body.coverflow-page .coverflow-item.active .coverflow-card {
+  border-color: rgba(165, 180, 252, .75);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .7), 0 0 35px rgba(102, 126, 234, .16);
+}
+body.coverflow-page .coverflow-card-top,
+body.coverflow-page .coverflow-card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 13px 15px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+body.coverflow-page .coverflow-card-top { border-bottom: 1px solid rgba(255,255,255,.1); }
+body.coverflow-page .coverflow-card-bottom { border-top: 1px solid rgba(255,255,255,.1); background: rgba(5,7,15,.32); }
+body.coverflow-page .coverflow-card-bottom strong { color: white; font-size: 12px; letter-spacing: -.02em; text-transform: none; white-space: nowrap; }
+body.coverflow-page .coverflow-card-bottom span { display: none; }
+body.coverflow-page .coverflow-art { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; }
+body.coverflow-page .coverflow-card-top span { white-space: nowrap; }
+body.coverflow-page .coverflow-reflection {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 8%;
+  width: 84%;
+  height: 72px;
+  border-radius: 0 0 18px 18px;
+  opacity: .16;
+  filter: blur(5px);
+  background: linear-gradient(to bottom, rgba(139, 124, 255, .8), transparent);
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+body.coverflow-page .coverflow-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 200;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  color: white;
+  background: rgba(255, 255, 255, .09);
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  backdrop-filter: blur(10px);
+  font: inherit;
+  font-size: 30px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .2s, transform .2s;
+}
+body.coverflow-page .coverflow-nav:hover { background: rgba(255, 255, 255, .2); transform: translateY(-50%) scale(1.07); }
+body.coverflow-page .coverflow-nav.prev { left: 2%; }
+body.coverflow-page .coverflow-nav.next { right: 2%; }
+body.coverflow-page .coverflow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: -2px;
+}
+body.coverflow-page .coverflow-play {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rp-line);
+  border-radius: 50%;
+  color: white;
+  background: rgba(255,255,255,.07);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+body.coverflow-page .coverflow-play:hover { background: rgba(255,255,255,.15); }
+body.coverflow-page .coverflow-dots { display: flex; align-items: center; gap: 9px; }
+body.coverflow-page .coverflow-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.28);
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+body.coverflow-page .coverflow-dot.active { background: #c7d2fe; transform: scale(1.45); }
+body.coverflow-page .coverflow-counter { min-width: 52px; color: #8995b2; font-size: 11px; font-variant-numeric: tabular-nums; }
+body.coverflow-page .coverflow-actions { justify-content: center; margin-top: 24px; }
+body.coverflow-page .coverflow-hero .hero-note { text-align: center; color: #8995b2; }
+body.coverflow-page .coverflow-hero .trust-row { margin-top: 34px; }
+body.coverflow-page .trust {
+  border-color: var(--rp-line);
+  background: rgba(255,255,255,.045);
+}
+body.coverflow-page .trust strong { color: var(--rp-text); }
+body.coverflow-page .trust span { color: var(--rp-muted); }
+
+/* Dark sections and cards */
+body.coverflow-page .section,
+body.coverflow-page .section.white { background: #0b0f1d; color: var(--rp-text); }
+body.coverflow-page .section:nth-of-type(even),
+body.coverflow-page .section.white:nth-of-type(even) { background: #0d1120; }
+body.coverflow-page .section-head p,
+body.coverflow-page .quote-copy p { color: var(--rp-muted); }
+body.coverflow-page .section-head h2,
+body.coverflow-page .quote-copy h2,
+body.coverflow-page .faq .section-head h2 { color: #c7d2fe; }
+body.coverflow-page .card,
+body.coverflow-page details,
+body.coverflow-page .form-card {
+  border-color: var(--rp-line);
+  background: rgba(255, 255, 255, .045);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .14);
+}
+body.coverflow-page .card { transition: transform .2s, border-color .2s, background .2s; }
+body.coverflow-page .card:hover { transform: translateY(-4px); border-color: rgba(165,180,252,.4); background: rgba(255,255,255,.07); }
+body.coverflow-page .card h3,
+body.coverflow-page details summary,
+body.coverflow-page .step h3 { color: var(--rp-text); }
+body.coverflow-page .card p,
+body.coverflow-page details p,
+body.coverflow-page .step p { color: var(--rp-muted); }
+body.coverflow-page .card-link { color: #b7c3ff; }
+body.coverflow-page .card-icon,
+body.coverflow-page .city-tag,
+body.coverflow-page .contact-item span:first-child { color: #c7d2fe; background: rgba(102, 126, 234, .18); }
+body.coverflow-page .city-card::after { color: rgba(255, 255, 255, .035); }
+body.coverflow-page .partner-band { background: linear-gradient(125deg, #4c5fc7, #6d438e); box-shadow: 0 22px 60px rgba(0,0,0,.25); }
+body.coverflow-page .partner-band p,
+body.coverflow-page .partner-item span { color: #e0dcff; }
+body.coverflow-page .partner-item { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.08); }
+body.coverflow-page .step { border-top-color: var(--rp-line); }
+body.coverflow-page .step::before { color: #a5b4fc; }
+body.coverflow-page .contact-item { color: var(--rp-text); }
+body.coverflow-page .form-card { box-shadow: 0 22px 60px rgba(0,0,0,.25); }
+body.coverflow-page label { color: #d9def3; }
+body.coverflow-page input,
+body.coverflow-page select,
+body.coverflow-page textarea {
+  color: var(--rp-text);
+  border-color: rgba(255,255,255,.16);
+  background: rgba(5, 7, 15, .42);
+}
+body.coverflow-page input::placeholder,
+body.coverflow-page textarea::placeholder { color: #77839e; }
+body.coverflow-page input:focus,
+body.coverflow-page select:focus,
+body.coverflow-page textarea:focus { border-color: #8b7cff; outline-color: rgba(139,124,255,.25); }
+body.coverflow-page .form-status { color: #a7f3d0; background: rgba(18, 138, 104, .16); }
+body.coverflow-page .form-status.error { color: #fecaca; background: rgba(185, 28, 28, .16); }
+body.coverflow-page .site-footer { background: #05070d; color: #a7b0c8; }
+body.coverflow-page .footer-brand small { color: #8995b2; }
+body.coverflow-page .footer-links a { color: #a7b0c8; }
+body.coverflow-page .footer-links a:hover { color: white; }
+
+@media (max-width: 900px) {
+  body.coverflow-page .coverflow-item { width: 215px; height: 270px; }
+  body.coverflow-page .coverflow-art { height: auto; }
+  body.coverflow-page .coverflow-container { height: 350px; }
+  body.coverflow-page .coverflow-nav.prev { left: 1%; }
+  body.coverflow-page .coverflow-nav.next { right: 1%; }
+}
+@media (max-width: 850px) {
+  body.coverflow-page .nav-toggle { display: grid; place-items: center; }
+  body.coverflow-page .nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--rp-line);
+    border-radius: 14px;
+    background: #111729;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  }
+  body.coverflow-page .nav.open { display: flex; }
+  body.coverflow-page .nav a { padding: 10px 12px; border-radius: 8px; }
+  body.coverflow-page .nav a:hover { background: rgba(255,255,255,.06); }
+}
+@media (max-width: 560px) {
+  body.coverflow-page .coverflow-hero { padding: 44px 0 54px; }
+  body.coverflow-page .coverflow-hero-copy h1 { font-size: 38px; }
+  body.coverflow-page .coverflow-hero-copy .lead { font-size: 14px; }
+  body.coverflow-page .coverflow-info { margin-top: 26px; }
+  body.coverflow-page .coverflow-container { height: 305px; }
+  body.coverflow-page .coverflow-item { width: 175px; height: 230px; }
+  body.coverflow-page .coverflow-art { height: auto; }
+  body.coverflow-page .coverflow-card-top,
+  body.coverflow-page .coverflow-card-bottom { padding: 10px; font-size: 8px; }
+  body.coverflow-page .coverflow-card-top { justify-content: flex-start; }
+  body.coverflow-page .coverflow-card-top span:last-child { display: none; }
+  body.coverflow-page .coverflow-card-bottom strong { font-size: 10px; }
+  body.coverflow-page .coverflow-card-bottom span { display: none; }
+  body.coverflow-page .coverflow-nav { width: 40px; height: 40px; font-size: 24px; }
+  body.coverflow-page .coverflow-nav.prev { left: -4px; }
+  body.coverflow-page .coverflow-nav.next { right: -4px; }
+  body.coverflow-page .coverflow-controls { gap: 12px; }
+  body.coverflow-page .coverflow-actions { flex-direction: column; align-items: stretch; }
+  body.coverflow-page .coverflow-actions .button { width: 100%; }
+  body.coverflow-page .coverflow-hero .trust-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.coverflow-page .coverflow-item,
+  body.coverflow-page .coverflow-nav,
+  body.coverflow-page .card { transition: none; }
+  body.coverflow-page .coverflow-card { -webkit-box-reflect: none; }
+}
+
+/* RP_COVERFLOW_CSS_END */
 </style>
   <script type="application/ld+json">
   {
@@ -179,14 +550,15 @@ details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
   }
   </script>
 </head>
-<body>
+<body class="coverflow-page">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Register Printworks">
         <span class="brand-mark" aria-hidden="true">R</span>
         <span>Register Printworks<small>Precision in Every Print</small></span>
       </a>
-      <nav class="nav" aria-label="Navigasi utama">
+      <button class="nav-toggle" id="rp-menuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="mainMenu" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainMenu" aria-label="Navigasi utama">
         <a href="#produk">Produk</a>
         <a href="#kota">Wilayah</a>
         <a href="#partner">R-Print Partner</a>
@@ -198,33 +570,160 @@ details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Percetakan offset · Surabaya–Sidoarjo–Gresik</span>
-            <h1>Cetak presisi.<br>Bisnis Anda terus jalan.</h1>
-            <p class="lead">Dari kemasan dan label sampai company profile, nota, dan formulir. Satu mitra cetak untuk kebutuhan rutin maupun proyek besar Anda.</p>
-            <div class="hero-actions">
-              <a class="button accent" href="#kontak">Konsultasi gratis via WhatsApp <span aria-hidden="true">↗</span></a>
-              <a class="button secondary" href="#produk">Lihat lini produk</a>
-            </div>
-            <p class="hero-note">Promo SPESIAL 2027 · Syarat dan ketentuan mengikuti penawaran.</p>
-          </div>
-          <div class="hero-card" aria-label="Register Printworks">
-            <img src="assets/images/register-printworks-banner.jpg" alt="Banner Register Printworks — Precision in Every Print" onerror="this.style.display='none';document.getElementById('heroPlaceholder').style.display='flex';">
-            <div class="hero-visual-placeholder" id="heroPlaceholder" style="display:none">
-              <div class="big">R/</div>
-              <div class="caption">Precision in Every Print.<br>Cetak untuk bisnis yang bergerak.</div>
-            </div>
-          </div>
-        </div>
-        <div class="trust-row" aria-label="Keunggulan layanan">
-          <div class="trust"><strong>3 kota</strong><span>Surabaya · Sidoarjo · Gresik</span></div>
-          <div class="trust"><strong>One-stop</strong><span>Kemasan hingga company profile</span></div>
-          <div class="trust"><strong>Terukur</strong><span>Penawaran, QC, dan jadwal jelas</span></div>
-        </div>
+    <section class="coverflow-hero" id="home">
+    <div class="container">
+      <div class="coverflow-hero-copy">
+        <span class="eyebrow">Percetakan offset · Surabaya–Sidoarjo–Gresik</span>
+        <h1>Cetak presisi.<br><span>Bisnis terus jalan.</span></h1>
+        <p class="lead">Jelajahi lini produk Register Printworks. Dari kemasan sampai company profile, satu mitra cetak untuk kebutuhan rutin maupun proyek besar Anda.</p>
       </div>
+      <div class="coverflow-info" aria-live="polite">
+        <span class="coverflow-kicker">Galeri kebutuhan cetak</span>
+        <h2 id="rp-current-title">Kemasan &amp; Label</h2>
+        <p id="rp-current-description">Box, dus, sleeve, stiker, dan label untuk produk yang tampil konsisten.</p>
+      </div>
+      <div class="coverflow-container" tabindex="0" aria-label="Galeri produk Register Printworks. Gunakan tombol panah kiri dan kanan untuk bernavigasi.">
+        <button class="coverflow-nav prev" type="button" aria-label="Slide sebelumnya">‹</button>
+        <div class="coverflow" id="rp-coverflow">
+      <div class="coverflow-item" data-index="0" data-title="Kemasan &amp; Label" data-description="Box, dus, sleeve, stiker, dan label untuk produk yang tampil konsisten." data-product="Kemasan &amp; Label">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 01</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="Kemasan &amp; Label"><defs>
+      <linearGradient id="rp-bg-0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-0" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-0)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-0)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><polygon points="83,77 213,42 282,80 151,119" fill="#c7d2fe"/>
+    <polygon points="83,77 151,119 151,190 83,148" fill="#7c6ce8"/>
+    <polygon points="151,119 282,80 282,151 151,190" fill="#a5b4fc"/>
+    <polygon points="117,62 145,54 214,92 186,101" fill="#f05a3c" opacity=".95"/>
+    <rect x="174" y="126" width="72" height="35" rx="5" fill="#111729" transform="rotate(-17 174 126)"/>
+    <text x="190" y="148" fill="#ffffff" font-family="Arial,sans-serif" font-size="15" font-weight="700" transform="rotate(-17 190 148)">RP / BOX</text>
+    <circle cx="60" cy="50" r="0" fill="none"/></svg>
+          <div class="coverflow-card-bottom"><strong>Kemasan &amp; Label</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+      <div class="coverflow-item" data-index="1" data-title="Company Profile" data-description="Buku profil, brosur, dan katalog yang mewakili identitas bisnis Anda." data-product="Company Profile">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 02</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="Company Profile"><defs>
+      <linearGradient id="rp-bg-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-1)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-1)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><rect x="104" y="38" width="158" height="158" rx="10" fill="#0a0e1c" opacity=".55" transform="rotate(8 104 38)"/>
+    <rect x="96" y="30" width="158" height="158" rx="10" fill="#f4f6ff"/>
+    <rect x="96" y="30" width="34" height="158" rx="10" fill="#667eea"/>
+    <rect x="130" y="30" width="124" height="158" rx="8" fill="#e0e7ff"/>
+    <text x="151" y="70" fill="#252d52" font-family="Arial,sans-serif" font-size="17" font-weight="700">COMPANY</text>
+    <text x="151" y="94" fill="#252d52" font-family="Arial,sans-serif" font-size="17" font-weight="700">PROFILE</text>
+    <path d="M153 112H235M153 126H225M153 140H238M153 154H211" stroke="#7c86a5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M211 30V64L223 56L235 64V30" fill="#f05a3c"/></svg>
+          <div class="coverflow-card-bottom"><strong>Company Profile</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+      <div class="coverflow-item" data-index="2" data-title="Nota &amp; Formulir" data-description="Nota, invoice, kwitansi, dan formulir operasional yang rapi dan mudah digunakan." data-product="Nota &amp; Formulir">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 03</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="Nota &amp; Formulir"><defs>
+      <linearGradient id="rp-bg-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-2)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-2)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><rect x="91" y="40" width="177" height="145" rx="9" fill="#0a0e1c" opacity=".5" transform="rotate(-10 91 40)"/>
+    <rect x="102" y="30" width="177" height="145" rx="9" fill="#f4f6ff" transform="rotate(7 102 30)"/>
+    <rect x="91" y="30" width="177" height="145" rx="9" fill="#e0e7ff"/>
+    <text x="111" y="70" fill="#3529a8" font-family="Arial,sans-serif" font-size="18" font-weight="700">NOTA</text>
+    <path d="M113 88H244M113 105H224M113 122H244M113 139H205" stroke="#7c86a5" stroke-width="5" stroke-linecap="round"/>
+    <rect x="213" y="126" width="30" height="24" rx="4" fill="#f05a3c"/></svg>
+          <div class="coverflow-card-bottom"><strong>Nota &amp; Formulir</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+      <div class="coverflow-item" data-index="3" data-title="Kalender &amp; Promosi" data-description="Kalender meja, dinding, dan materi promosi untuk kebutuhan event." data-product="Kalender &amp; Promosi">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 04</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="Kalender &amp; Promosi"><defs>
+      <linearGradient id="rp-bg-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-3)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-3)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><rect x="91" y="40" width="178" height="154" rx="12" fill="#f4f6ff"/>
+    <path d="M91 52a12 12 0 0 1 12-12h154a12 12 0 0 1 12 12v38H91z" fill="#667eea"/>
+    <path d="M125 25v30M235 25v30" stroke="#c7d2fe" stroke-width="8" stroke-linecap="round"/>
+    <text x="111" y="70" fill="#ffffff" font-family="Arial,sans-serif" font-size="16" font-weight="700">KALENDER</text>
+    <text x="111" y="135" fill="#252d52" font-family="Arial,sans-serif" font-size="50" font-weight="700">27</text>
+    <text x="184" y="132" fill="#764ba2" font-family="Arial,sans-serif" font-size="18" font-weight="700">2027</text>
+    <path d="M113 151H245M113 167H220" stroke="#a5b4fc" stroke-width="5" stroke-linecap="round"/></svg>
+          <div class="coverflow-card-bottom"><strong>Kalender &amp; Promosi</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+      <div class="coverflow-item" data-index="4" data-title="Stiker &amp; Kartu Nama" data-description="Label produk, stiker kemasan, dan kartu nama custom untuk brand Anda." data-product="Stiker &amp; Kartu Nama">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 05</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="Stiker &amp; Kartu Nama"><defs>
+      <linearGradient id="rp-bg-4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-4" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-4)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-4)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><path d="M 90 70a 60 60 0 1 1 0 120a60 60 0 0 1 0-120z" fill="#c7d2fe"/>
+    <path d="M 90 82a48 48 0 1 1 0 96a48 48 0 0 1 0-96z" fill="#764ba2"/>
+    <text x="63" y="125" fill="#ffffff" font-family="Arial,sans-serif" font-size="17" font-weight="700">STIKER</text>
+    <text x="70" y="145" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="13" font-weight="700">CUSTOM LABEL</text>
+    <rect x="198" y="70" width="70" height="105" rx="9" fill="#f4f6ff" transform="rotate(12 198 70)"/>
+    <text x="213" y="112" fill="#3529a8" font-family="Arial,sans-serif" font-size="22" font-weight="700" transform="rotate(12 213 112)">RP</text>
+    <path d="M211 133l38 8M207 147l30 6" stroke="#8b7cff" stroke-width="5" stroke-linecap="round" transform="rotate(12 211 133)"/></svg>
+          <div class="coverflow-card-bottom"><strong>Stiker &amp; Kartu Nama</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+      <div class="coverflow-item" data-index="5" data-title="R-Print Partner" data-description="Kontrak cetak berulang dengan jadwal, harga, dan quality control yang jelas." data-product="Cetak Rutin Berlangganan">
+        <div class="coverflow-card">
+          <div class="coverflow-card-top"><span>RP / 06</span><span>Precision in Every Print</span></div>
+          <svg class="coverflow-art" viewBox="0 0 360 220" role="img" aria-label="R-Print Partner"><defs>
+      <linearGradient id="rp-bg-5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#252d52"/><stop offset="1" stop-color="#11162b"/></linearGradient>
+      <radialGradient id="rp-glow-5" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b7cff" stop-opacity=".65"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></radialGradient>
+    </defs><rect width="360" height="220" fill="url(#rp-bg-5)"/>
+    <circle cx="310" cy="35" r="105" fill="url(#rp-glow-5)"/>
+    <path d="M0 184L360 92" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    <path d="M0 202L360 110" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/><circle cx="180" cy="110" r="70" fill="none" stroke="#8b7cff" stroke-width="12" stroke-dasharray="115 35" transform="rotate(-35 180 110)"/>
+    <path d="M238 50l25 4-18 18z" fill="#f05a3c"/>
+    <rect x="125" y="70" width="110" height="80" rx="10" fill="#e0e7ff"/>
+    <path d="M125 92l55-25 55 25-55 25z" fill="#a5b4fc"/>
+    <path d="M125 92v58l55 25V117z" fill="#7c6ce8"/>
+    <path d="M180 117v58l55-25V92z" fill="#c7d2fe"/>
+    <text x="145" y="185" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15" font-weight="700">REORDER</text></svg>
+          <div class="coverflow-card-bottom"><strong>Cetak Rutin</strong><span>Offset • Custom</span></div>
+        </div>
+        <div class="coverflow-reflection" aria-hidden="true"></div>
+      </div>
+        </div>
+        <button class="coverflow-nav next" type="button" aria-label="Slide berikutnya">›</button>
+      </div>
+      <div class="coverflow-controls">
+        <button class="coverflow-play" id="rp-playPause" type="button" aria-label="Jeda autoplay galeri" aria-pressed="true">❚❚</button>
+        <div class="coverflow-dots" id="rp-dots" role="group" aria-label="Pilih slide galeri"></div>
+        <span class="coverflow-counter" id="rp-slide-counter">01 / 06</span>
+      </div>
+      <div class="hero-actions coverflow-actions">
+        <a class="button accent" id="rp-slide-cta" href="#kontak" data-product="Kemasan &amp; Label">Konsultasi produk ini <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="#produk">Lihat lini produk</a>
+      </div>
+      <p class="hero-note">Promo SPESIAL 2027 · Syarat dan ketentuan mengikuti penawaran.</p>
+      <div class="trust-row" aria-label="Keunggulan layanan">
+        <div class="trust"><strong>3 kota</strong><span>Surabaya · Sidoarjo · Gresik</span></div>
+        <div class="trust"><strong>One-stop</strong><span>Kemasan hingga company profile</span></div>
+        <div class="trust"><strong>Terukur</strong><span>Penawaran, QC, dan jadwal jelas</span></div>
+      </div>
+    </div>
     </section>
 
     <section class="section white" id="produk">
@@ -342,7 +841,7 @@ details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
             <div class="field"><label for="business">Nama usaha / perusahaan</label><input id="business" name="business" autocomplete="organization" placeholder="Opsional"></div>
             <div class="field"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="08xx xxxx xxxx"></div>
             <div class="field"><label for="city">Kota</label><select id="city" name="city" required><option value="">Pilih kota</option><option>Surabaya</option><option>Sidoarjo</option><option>Gresik</option></select></div>
-            <div class="field full"><label for="product">Jenis cetak</label><select id="product" name="product" required><option value="">Pilih jenis cetak</option><option>Kemasan &amp; Label</option><option>Company Profile</option><option>Nota &amp; Formulir</option><option>Kalender &amp; Promosi</option><option>Cetak Rutin Berlangganan</option><option>Lainnya</option></select></div>
+            <div class="field full"><label for="product">Jenis cetak</label><select id="product" name="product" required><option value="">Pilih jenis cetak</option><option>Kemasan &amp; Label</option><option>Stiker &amp; Kartu Nama</option><option>Company Profile</option><option>Nota &amp; Formulir</option><option>Kalender &amp; Promosi</option><option>Cetak Rutin Berlangganan</option><option>Lainnya</option></select></div>
             <div class="field full"><label for="message">Detail kebutuhan</label><textarea id="message" name="message" placeholder="Contoh: 1.000 box kemasan, ukuran 20 × 15 × 8 cm, butuh estimasi harga dan jadwal produksi."></textarea></div>
           </div>
           <button class="button accent" type="submit">Siapkan pesan WhatsApp →</button>
@@ -373,6 +872,190 @@ details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
     <div class="container" style="margin-top:20px;font-size:12px;color:#8995b2">© 2027 Register Printworks. Semua hak dilindungi.</div>
   </footer>
 
+  <script>
+/* RP_COVERFLOW_JS_START */
+/* Original, dependency-free coverflow behavior for Register Printworks. */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('body.coverflow-page');
+  if (!root) return;
+
+  var container = document.querySelector('.coverflow-container');
+  var gallery = document.getElementById('rp-coverflow');
+  if (!container || !gallery) return;
+  var items = Array.prototype.slice.call(gallery.querySelectorAll('.coverflow-item'));
+  var title = document.getElementById('rp-current-title');
+  var description = document.getElementById('rp-current-description');
+  var dotsContainer = document.getElementById('rp-dots');
+  var counter = document.getElementById('rp-slide-counter');
+  var playButton = document.getElementById('rp-playPause');
+  var slideCta = document.getElementById('rp-slide-cta');
+  var menuToggle = document.getElementById('rp-menuToggle');
+  var mainMenu = document.getElementById('mainMenu');
+  var currentIndex = 0;
+  var isAnimating = false;
+  var isPlaying = true;
+  var autoplayTimer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!items.length || !container || !gallery) return;
+
+  items.forEach(function (item, index) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'coverflow-dot';
+    dot.setAttribute('aria-label', 'Tampilkan slide ' + (index + 1) + ': ' + (item.dataset.title || ''));
+    dot.addEventListener('click', function () { goTo(index); });
+    dotsContainer.appendChild(dot);
+  });
+  var dots = Array.prototype.slice.call(dotsContainer.children);
+
+  function update() {
+    var step = window.innerWidth < 560 ? 102 : (window.innerWidth < 900 ? 148 : 198);
+    items.forEach(function (item, index) {
+      var offset = index - currentIndex;
+      if (offset > items.length / 2) offset -= items.length;
+      if (offset < -items.length / 2) offset += items.length;
+      var distance = Math.abs(offset);
+      var direction = Math.sign(offset);
+      var x = offset * step;
+      var z = -distance * 145;
+      var rotation = -direction * Math.min(distance * 48, 58);
+      var scale = 1 - distance * .075;
+      var opacity = distance > 3 ? 0 : 1 - distance * .17;
+      item.style.transform = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + rotation + 'deg) scale(' + scale + ')';
+      item.style.opacity = opacity;
+      item.style.zIndex = String(100 - distance);
+      item.classList.toggle('active', index === currentIndex);
+      item.setAttribute('aria-hidden', index === currentIndex ? 'false' : 'true');
+    });
+
+    dots.forEach(function (dot, index) {
+      dot.classList.toggle('active', index === currentIndex);
+      dot.setAttribute('aria-current', index === currentIndex ? 'true' : 'false');
+    });
+
+    var current = items[currentIndex];
+    title.textContent = current.dataset.title || '';
+    description.textContent = current.dataset.description || '';
+    counter.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+    if (slideCta) {
+      slideCta.dataset.product = current.dataset.product || 'Lainnya';
+      slideCta.setAttribute('aria-label', 'Konsultasi ' + (current.dataset.title || 'produk cetak'));
+    }
+
+    title.style.animation = 'none';
+    description.style.animation = 'none';
+    window.requestAnimationFrame(function () {
+      title.style.animation = '';
+      description.style.animation = '';
+    });
+  }
+
+  function goTo(index) {
+    if (isAnimating) return;
+    currentIndex = (index + items.length) % items.length;
+    isAnimating = true;
+    update();
+    window.setTimeout(function () { isAnimating = false; }, reduceMotion ? 0 : 620);
+  }
+
+  function navigate(direction) { goTo(currentIndex + direction); }
+
+  function stopAutoplay() {
+    if (autoplayTimer) window.clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (reduceMotion || !isPlaying) return;
+    autoplayTimer = window.setInterval(function () { navigate(1); }, 4500);
+  }
+
+  function updatePlayButton() {
+    if (!playButton) return;
+    playButton.textContent = isPlaying && !reduceMotion ? '❚❚' : '▶';
+    playButton.setAttribute('aria-label', isPlaying && !reduceMotion ? 'Jeda autoplay galeri' : 'Putar autoplay galeri');
+    playButton.setAttribute('aria-pressed', String(isPlaying && !reduceMotion));
+  }
+
+  if (playButton) {
+    playButton.addEventListener('click', function () {
+      isPlaying = !isPlaying;
+      updatePlayButton();
+      if (isPlaying) startAutoplay(); else stopAutoplay();
+    });
+  }
+
+  document.querySelectorAll('.coverflow-nav').forEach(function (button) {
+    button.addEventListener('click', function () { navigate(button.classList.contains('prev') ? -1 : 1); });
+  });
+
+  items.forEach(function (item, index) {
+    item.addEventListener('click', function () { goTo(index); });
+  });
+
+  container.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); navigate(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); navigate(1); }
+    if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+    if (event.key === 'End') { event.preventDefault(); goTo(items.length - 1); }
+  });
+
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var trackingTouch = false;
+  container.addEventListener('touchstart', function (event) {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+    trackingTouch = true;
+  }, { passive: true });
+  container.addEventListener('touchend', function (event) {
+    if (!trackingTouch) return;
+    trackingTouch = false;
+    var diffX = touchStartX - event.changedTouches[0].clientX;
+    var diffY = touchStartY - event.changedTouches[0].clientY;
+    if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) navigate(diffX > 0 ? 1 : -1);
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAutoplay(); else startAutoplay();
+  });
+
+  if (menuToggle && mainMenu) {
+    menuToggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var open = mainMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    mainMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mainMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!mainMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+        mainMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+    });
+  }
+
+  if (reduceMotion) isPlaying = false;
+  updatePlayButton();
+  update();
+  startAutoplay();
+})();
+
+/* RP_COVERFLOW_JS_END */
+  </script>
   <script src="assets/js/config.js"></script>
   <script>
     (function () {

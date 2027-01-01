@@ -6,7 +6,8 @@ Website statis, formulir lead, schema Supabase, dan playbook bisnis untuk **Regi
 
 - `index.html` — landing page, produk, wilayah, R-Print Partner, formulir brief, FAQ.
 - `pages/` — 10 halaman SEO untuk produk dan kota.
-- `assets/` — CSS, konfigurasi publik, dan banner bisnis.
+- `assets/` — CSS, JavaScript coverflow, konfigurasi publik, dan banner bisnis.
+- `docs/UI-UX-COVERFLOW.md` — analisa referensi TemplateMo 595 dan hasil implementasi 3D coverflow.
 - `supabase/migrations/` — schema database, RLS, indeks, trigger, dan catalog seed.
 - `docs/BISNIS-ENTERPRISE.md` — analisa, konsep enterprise, proyeksi, dan roadmap.
 - `docs/SOP-OPERASIONAL.md` — SOP respons lead, penawaran, produksi, QC, pengiriman, dan reorder.
