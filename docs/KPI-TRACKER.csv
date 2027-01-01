@@ -1,0 +1,11 @@
+periode,kpi,target,aktual,rumus_atau_sumber,pemilik,catatan
+2027-01,Lead baru,10,,"Jumlah lead dari website/Meta/SEO/WA",CS,"Isi aktual setiap minggu"
+2027-01,Waktu respons rata-rata,<15 menit jam kerja,,"Rata-rata waktu pertama balas lead",CS,"Target internal"
+2027-01,Closing rate,>=25%,,"Won leads / qualified leads × 100",Sales,"Definisikan qualified lead"
+2027-01,CAC,Turun ±30% dari baseline,,"Total biaya iklan / pelanggan baru",Marketing,"Baseline diisi setelah data tersedia"
+2027-01,Repeat rate,>=35%,,"Pelanggan reorder / pelanggan eligible × 100",Sales,"Ukur per cohort"
+2027-01,Akun B2B aktif,20-30,,"Jumlah akun dengan order aktif",Sales,"Target 12 bulan"
+2027-01,Recurring revenue,40-50% dari revenue,,"Revenue kontrak/langganan / total revenue × 100",Owner,"Target 12 bulan"
+2027-01,On-time delivery,>=95%,,"Order tepat waktu / total order × 100",Production,"Target internal"
+2027-01,Reject/rework,<2%,,"Unit rework/reject / total unit × 100",QC,"Target internal"
+2027-01,Piutang,0 overdue,,"Jumlah invoice melewati termin",Admin,"Pantau mingguan"
