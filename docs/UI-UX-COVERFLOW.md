@@ -22,7 +22,7 @@ Lisensi resmi halaman template menyatakan template dapat diunduh, diedit, dan di
 
 ## 2. Perubahan yang diterapkan
 
-- Hero baru dengan headline bisnis dan galeri coverflow enam slide:
+- Hero baru dengan headline bisnis dan galeri coverflow enam slide, dengan kartu serta container yang diperbesar secara responsif agar galeri lebih dominan:
   1. Kemasan & Label
   2. Company Profile
   3. Nota & Formulir
@@ -50,8 +50,8 @@ Lisensi resmi halaman template menyatakan template dapat diunduh, diedit, dan di
 
 Pengujian dengan Playwright/Chromium:
 
-- Desktop 1440 px dan mobile 390 px tanpa JavaScript page error.
-- Tidak ada horizontal overflow pada desktop maupun mobile.
+- Desktop 1440 px, tablet 1024 px, dan mobile 390 px tanpa JavaScript page error.
+- Tidak ada horizontal overflow pada desktop, tablet, maupun mobile; ukuran kartu coverflow telah diperbesar.
 - Navigasi next, dots, keyboard, autoplay, pause, hover-pause, dan resume berfungsi.
 - Reveal section dan reduced-motion diverifikasi; CTA slide mengisi product pada formulir dengan benar.
 - Fallback formulir WhatsApp tetap tersedia tanpa menulis lead saat pengujian.

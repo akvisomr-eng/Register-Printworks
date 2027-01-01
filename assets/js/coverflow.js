@@ -43,7 +43,9 @@
   var dots = Array.prototype.slice.call(dotsContainer.children);
 
   function update() {
-    var step = window.innerWidth < 560 ? 102 : (window.innerWidth < 900 ? 148 : 198);
+    var cardWidth = items[0].offsetWidth || 300;
+    var stepFactor = window.innerWidth < 560 ? .60 : (window.innerWidth < 900 ? .72 : .80);
+    var step = cardWidth * stepFactor;
     items.forEach(function (item, index) {
       var offset = index - currentIndex;
       if (offset > items.length / 2) offset -= items.length;
